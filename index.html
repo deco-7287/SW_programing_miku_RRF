@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VocaHub - 보컬로이드 음악 플랫폼</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="주요 메뉴">
+        <a class="brand" href="#home" aria-label="VocaHub 홈">
+          <span class="brand-mark">VH</span>
+          <span>
+            <strong>VocaHub</strong>
+            <small>Vocaloid Music Platform</small>
+          </span>
+        </a>
+
+        <nav class="nav-list" aria-label="섹션 이동">
+          <a href="#home" class="nav-link is-active" data-nav="home">홈</a>
+          <a href="#library" class="nav-link" data-nav="library">검색</a>
+          <a href="#playlists" class="nav-link" data-nav="playlists">플레이리스트</a>
+          <a href="#producers" class="nav-link" data-nav="producers">프로듀서</a>
+        </nav>
+
+        <section class="account-box" aria-labelledby="account-title">
+          <div class="section-head compact">
+            <h2 id="account-title">계정</h2>
+            <button class="icon-button" id="logoutButton" type="button" aria-label="로그아웃">↗</button>
+          </div>
+          <div id="authArea"></div>
+        </section>
+
+        <section class="mini-history" aria-labelledby="history-title">
+          <div class="section-head compact">
+            <h2 id="history-title">최근 재생</h2>
+          </div>
+          <ul id="historyList" class="history-list"></ul>
+        </section>
+      </aside>
+
+      <main class="main-content" id="home">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Integrated music, producer, and fandom hub</p>
+            <h1>보컬로이드 음악을 한곳에서 찾고 듣는 플랫폼</h1>
+          </div>
+          <form class="search-form" id="searchForm" role="search">
+            <label class="sr-only" for="searchInput">음악 검색</label>
+            <input id="searchInput" type="search" placeholder="곡, 프로듀서, 태그 검색" autocomplete="off" />
+            <button type="submit">검색</button>
+          </form>
+        </header>
+
+        <section class="now-playing" aria-labelledby="now-title">
+          <div class="cover-frame">
+            <img id="playerCover" src="song-1.png" alt="선택된 곡 커버" />
+          </div>
+          <div class="player-copy">
+            <p class="eyebrow">Now Playing</p>
+            <h2 id="now-title">곡을 선택해 주세요</h2>
+            <p id="nowMeta">검색 결과나 추천 목록에서 곡을 고르면 재생 패널이 갱신됩니다.</p>
+            <div class="tag-row" id="nowTags"></div>
+          </div>
+          <div class="player-actions">
+            <button class="primary-action" id="playButton" type="button">▶ 재생</button>
+            <button class="secondary-action" id="addToPlaylistButton" type="button">＋ 담기</button>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="library-pane" id="library">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Library</p>
+                <h2>음악 검색</h2>
+              </div>
+              <span class="result-count" id="resultCount">0곡</span>
+            </div>
+            <div class="tag-filter" id="tagFilter" aria-label="태그 필터"></div>
+            <div class="song-grid" id="songGrid"></div>
+          </div>
+
+          <aside class="detail-pane" aria-label="곡 상세 정보">
+            <article class="song-detail" id="songDetail"></article>
+            <section class="comments-box" aria-labelledby="comments-title">
+              <div class="section-head compact">
+                <h2 id="comments-title">댓글</h2>
+              </div>
+              <form class="comment-form" id="commentForm">
+                <label class="sr-only" for="commentInput">댓글 작성</label>
+                <textarea id="commentInput" rows="3" placeholder="감상평을 남겨보세요"></textarea>
+                <button type="submit">등록</button>
+              </form>
+              <ul class="comment-list" id="commentList"></ul>
+            </section>
+          </aside>
+
+          <section class="recommend-pane" aria-labelledby="recommend-title">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Recommendation</p>
+                <h2 id="recommend-title">맞춤 추천</h2>
+              </div>
+            </div>
+            <div class="recommend-list" id="recommendList"></div>
+          </section>
+
+          <section class="playlist-pane" id="playlists" aria-labelledby="playlist-title">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Playlist</p>
+                <h2 id="playlist-title">플레이리스트</h2>
+              </div>
+            </div>
+            <form class="playlist-form" id="playlistForm">
+              <label class="sr-only" for="playlistInput">플레이리스트 이름</label>
+              <input id="playlistInput" type="text" placeholder="새 플레이리스트 이름" />
+              <button type="submit">생성</button>
+            </form>
+            <div class="playlist-list" id="playlistList"></div>
+          </section>
+
+          <section class="producer-pane" id="producers" aria-labelledby="producer-title">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Producer</p>
+                <h2 id="producer-title">프로듀서 페이지</h2>
+              </div>
+            </div>
+            <div id="producerDetail" class="producer-detail"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <footer class="bottom-player" aria-label="재생 컨트롤">
+      <div class="track-summary">
+        <img id="miniCover" src="song-1.png" alt="" />
+        <div>
+          <strong id="miniTitle">선택된 곡 없음</strong>
+          <span id="miniProducer">VocaHub</span>
+        </div>
+      </div>
+      <button class="round-button" id="miniPlayButton" type="button" aria-label="재생 또는 일시정지">▶</button>
+      <div class="progress-wrap">
+        <span id="currentTime">0:00</span>
+        <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+        <span id="durationTime">0:00</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
